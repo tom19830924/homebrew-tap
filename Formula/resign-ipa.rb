@@ -2,25 +2,21 @@
 class ResignIpa < Formula
   desc "Re-sign iOS IPA archives with your certificate and provisioning profiles"
   homepage "https://github.com/tom19830924/SideLoading"
-  url "https://github.com/tom19830924/SideLoading/releases/download/v0.3.2/resign-ipa-0.3.2-macos-arm64.tar.gz"
-  sha256 "ea713e590d7bcb334152c552b3872e69d2a71faf0ba24c08781e7f47f13ee280"
-  version "0.3.2"
+  url "https://github.com/tom19830924/SideLoading/releases/download/v0.3.3/resign-ipa-0.3.3-macos-arm64.tar.gz"
+  sha256 "0ae003cb26c981bbde85ef50130d145aa5a5f9cdd357bb2e6791d86a58c5edf0"
+  version "0.3.3"
   license "MIT"
 
   depends_on arch: :arm64
   depends_on macos: :sonoma
 
-  # The bundled runtime is already relocatable and signed by the release build.
-  preserve_rpath
-  skip_clean "libexec/Runtime"
-
   def install
-    libexec.install "resign_ipa", "Runtime", "Resources", "README.md", "LICENSE", "requirements-runtime.lock"
-    bin.install_symlink libexec/"resign_ipa"
+    bin.install "resign-ipa"
+    doc.install "README.md", "LICENSE"
   end
 
   test do
-    assert_match "--ipa", shell_output("#{bin}/resign_ipa --help")
-    assert_match '"type": "result"', shell_output("#{bin}/resign_ipa --json environment")
+    assert_match "--ipa", shell_output("#{bin}/resign-ipa --help")
+    assert_equal "resign-ipa 0.3.3", shell_output("#{bin}/resign-ipa --version").strip
   end
 end
