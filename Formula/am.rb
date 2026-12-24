@@ -3,9 +3,9 @@ class Am < Formula
   desc "Per-project AI agent gateway switcher"
   homepage "https://github.com/tom19830924/AgentMux"
   license "MIT"
-  url "https://github.com/tom19830924/AgentMux/releases/download/v0.3.0/am-0.3.0-macos-universal.tar.gz"
-  sha256 "9c6f67812dbfc714e4afaf74f92186bcaf43d42ce9798ad5d5ec90efcb8ff1df"
-  version "0.3.0"
+  url "https://github.com/tom19830924/AgentMux/releases/download/v0.4.0/am-0.4.0-macos-universal.tar.gz"
+  sha256 "d584f1108aa58792236602dedf4ef69b62bd356a70848c6a19229b20683592e1"
+  version "0.4.0"
 
   depends_on macos: :ventura
 
