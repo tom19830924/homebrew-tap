@@ -3,15 +3,16 @@ class Am < Formula
   desc "Per-project AI agent gateway switcher"
   homepage "https://github.com/tom19830924/AgentMux"
   license "MIT"
-  url "https://github.com/tom19830924/AgentMux/releases/download/v0.5.0/am-0.5.0-macos-arm64.tar.gz"
-  sha256 "47d2947bff655c35410f8b34815c62d93fa6b9a8e666aa229a21dda450518270"
-  version "0.5.0"
+  url "https://github.com/tom19830924/AgentMux/releases/download/v0.6.0/am-0.6.0-macos-arm64.tar.gz"
+  sha256 "c5dcdf8fd0251193934628f74632ae4b6805283c76366a5d3aa5acf1b6dde796"
+  version "0.6.0"
 
   depends_on macos: :ventura
   depends_on arch: :arm64
 
   def install
     bin.install "am"
+    generate_completions_from_executable(bin/"am", "completion", shells: [:zsh])
   end
 
   test do
